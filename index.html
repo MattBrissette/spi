@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cheat sheet – Entrevue Spiria</title>
+<meta name="claude:search" content="Aide-mémoire d'entrevue en une seule page pour un designer UX/UI : questions à poser au gestionnaire Design et au développeur, méthode de critique d'un handoff en direct, checklist design, lecture d'un document de découverte et structure pour les mises en situation. Format écran 1920x1080 sans défilement.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1c1b19;--mute:#6b675f;--line:#e2ddd2;--a:#2f5bea;--b:#0f8a6a;--c:#c2410c;--d:#7c3aed}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1c1c1c;--ink:#f1eee7;--mute:#a09b90;--line:#333;--a:#7da0ff;--b:#4fd1a5;--c:#fb923c;--d:#b794f6}}
+:root[data-theme="dark"]{--bg:#121212;--card:#1c1c1c;--ink:#f1eee7;--mute:#a09b90;--line:#333;--a:#7da0ff;--b:#4fd1a5;--c:#fb923c;--d:#b794f6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;padding:26px 34px;display:flex;flex-direction:column;gap:16px;transform-origin:center}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px}
+h1{font-size:34px;letter-spacing:-.02em}
+header span{color:var(--mute);font-size:19px}
+.grid{flex:1;display:grid;grid-template-columns:1fr .95fr 1.1fr 1fr;gap:16px;min-height:0}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--col);border-radius:10px;padding:16px 18px;overflow:hidden}
+.card h2{font-size:24px;color:var(--col);margin-bottom:8px}
+.card h3{font-size:15px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin:11px 0 4px}
+.card h3.first{margin-top:0}
+li{list-style:none;font-size:17px;line-height:1.28;padding:3px 0 3px 16px;position:relative;color:var(--mute)}
+li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--col);opacity:.5}
+li.k{font-size:19.5px;font-weight:700;color:var(--ink);padding-left:22px}
+li.k::before{content:"★";background:none;width:auto;height:auto;top:3px;font-size:16px;color:var(--col);opacity:1}
+.ux{--col:var(--a)}.dev{--col:var(--b)}.crit{--col:var(--c)}.disc{--col:var(--d)}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th{text-align:left;font-size:15px;text-transform:uppercase;letter-spacing:.07em;color:var(--col);padding:3px 6px 5px;border-bottom:2px solid var(--col)}
+td{padding:6px;border-bottom:1px solid var(--line);line-height:1.22;vertical-align:top}
+.disc td:first-child{font-weight:700;width:38%}
+.disc td:last-child{color:var(--mute)}
+.box{margin-top:11px;padding:10px 13px;background:color-mix(in srgb,var(--col) 11%,transparent);border-radius:8px}
+.box b{font-size:16px;color:var(--col);display:block;margin-bottom:2px}
+.box li{font-size:17px;color:var(--ink)}
+ol.steps{counter-reset:s}
+ol.steps li{counter-increment:s;color:var(--ink);font-size:18px;padding-left:30px}
+ol.steps li::before{content:counter(s);background:var(--col);opacity:1;color:#fff;width:22px;height:22px;border-radius:50%;top:4px;font-size:14px;font-weight:700;text-align:center;line-height:22px}
+ol.steps li b{color:var(--col)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:16px;padding:4px 10px;border:1.5px solid var(--col);border-radius:20px}
+.sar{font-size:19px;font-weight:700;color:var(--col);margin-bottom:3px}
+</style>
+</head>
+<body>
+<div id="stage">
+<header><h1>Cheat sheet · Entrevue Spiria</h1><span>Mises en situation · Handoff live à critiquer · Gestionnaire Design + Dev</span></header>
+<div class="grid">
+
+<section class="card ux">
+<h2>Au gestionnaire Design</h2>
+<h3 class="first">Compréhension du projet</h3>
+<ul>
+<li class="k">Quel est le principal problème à résoudre?</li>
+<li class="k">Sur quelles données ou recherches reposent ces conclusions?</li>
+<li>Qui sont les utilisateurs? Leurs besoins et frustrations?</li>
+<li>Des hypothèses restent-elles à valider?</li>
+</ul>
+<h3>Approche UX</h3>
+<ul>
+<li class="k">Quelle liberté pour remettre des exigences en question?</li>
+<li>Principaux parcours utilisateurs? Fonctionnalités prioritaires?</li>
+<li>Points de friction de l'expérience actuelle identifiés?</li>
+<li>Décisions UX déjà prises? Sont-elles validées?</li>
+</ul>
+<h3>Processus</h3>
+<ul>
+<li class="k">Comment les décisions de design sont-elles validées avec le client?</li>
+<li>Quels livrables sont attendus de la phase UX?</li>
+<li>Tests utilisateurs ou validations de prototypes prévus?</li>
+</ul>
+</section>
+
+<section class="card dev">
+<h2>Au développeur</h2>
+<p style="font-size:17px;color:var(--mute);margin-bottom:6px">Je ne travaille pas en silo : la faisabilité compte.</p>
+<ul>
+<li class="k">À quel moment les devs sont-ils impliqués dans le design?</li>
+<li class="k">Comment préférez-vous recevoir livrables et specs UX/UI?</li>
+<li class="k">Existe-t-il déjà des composants réutilisables?</li>
+<li class="k">Quelles contraintes techniques sont connues?</li>
+<li>Quelle technologie ou plateforme est utilisée?</li>
+<li>Architecture ou système existant à respecter?</li>
+<li>Limitations liées aux API ou aux intégrations?</li>
+<li>Comment gérez-vous les interactions complexes ou fonctionnalités dynamiques?</li>
+</ul>
+<div class="box">
+<b>Mon atout : je comprends le code</b>
+<ul><li>Je peux parler tokens, composants, états et responsive avec lui, dans son langage.</li></ul>
+</div>
+</section>
+
+<section class="card crit">
+<h2>Critique du handoff en live</h2>
+<ol class="steps">
+<li><b>Clarifier</b> : objectif, utilisateurs, contraintes</li>
+<li><b>Valoriser</b> : nommer ce qui fonctionne bien</li>
+<li><b>Trier</b> : bloquant · important · amélioration</li>
+<li><b>Proposer</b> : un ajustement concret + le pourquoi</li>
+</ol>
+<div class="box">
+<b>Checklist design</b>
+<div class="chips">
+<span>États : vide / erreur / chargement</span><span>Cas limites</span><span>Responsive</span><span>Accessibilité</span><span>Composants et tokens</span><span>Annotations</span><span>Interactions</span>
+</div>
+</div>
+<h3>Deux perspectives</h3>
+<table>
+<tr><th>UX</th><th>Technique</th></tr>
+<tr><td>Besoins utilisateurs clairs?</td><td>Fonctionnalités réalisables?</td></tr>
+<tr><td>Parcours définis?</td><td>Intégrations documentées?</td></tr>
+<tr><td>Exigences cohérentes?</td><td>Dépendances identifiées?</td></tr>
+<tr><td>Priorités claires?</td><td>Contraintes connues?</td></tr>
+<tr><td>Hypothèses validées?</td><td>Risques techniques identifiés?</td></tr>
+</table>
+</section>
+
+<section class="card disc">
+<h2>Lire un doc de découverte</h2>
+<table>
+<tr><th>Étape</th><th>Ce que je cherche</th></tr>
+<tr><td>Business objectives</td><td>Pourquoi ce projet?</td></tr>
+<tr><td>User needs</td><td>Pour qui, quels besoins?</td></tr>
+<tr><td>Research findings</td><td>Qu'est-ce qu'on sait vraiment?</td></tr>
+<tr><td>Requirements</td><td>Que doit faire le produit?</td></tr>
+<tr><td>User stories</td><td>Quels scénarios supporter?</td></tr>
+<tr><td>Scope</td><td>Qu'est-ce qui est prioritaire?</td></tr>
+<tr><td>Constraints</td><td>Quelles limitations?</td></tr>
+<tr><td>Open questions</td><td>Qu'est-ce qui reste à clarifier?</td></tr>
+</table>
+<div class="box">
+<b>Pour chaque section, je me demande :</b>
+<ul>
+<li>Est-ce assez clair? Manque-t-il quelque chose?</li>
+<li>Puis-je commencer avec ça?</li>
+<li>Qui peut m'aider à clarifier?</li>
+</ul>
+</div>
+<div class="box" style="margin-top:10px">
+<div class="sar">Mises en situation : S → A → R</div>
+<ul>
+<li>Situation · Action · Résultat (chiffré si possible)</li>
+<li>Prévoir : désaccord avec un dev, délai serré, info manquante</li>
+</ul>
+</div>
+</section>
+
+</div>
+</div>
+<script>
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080),st=document.getElementById('stage');st.style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
