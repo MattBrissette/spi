@@ -40,6 +40,11 @@ ol.steps li b{color:var(--col)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:16px;padding:4px 10px;border:1.5px solid var(--col);border-radius:20px}
 .sar{font-size:19px;font-weight:700;color:var(--col);margin-bottom:3px}
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.flow div.s{text-align:center;padding:7px 10px;border-radius:9px;background:color-mix(in srgb,var(--col) 11%,transparent)}
+.flow div.s b{display:block;font-size:19px}
+.flow div.s span{font-size:16px;color:var(--mute)}
+.flow i{font-style:normal;text-align:center;color:var(--mute);font-size:15px;line-height:1.1;padding:1px 0}
 </style>
 </head>
 <body>
@@ -69,6 +74,13 @@ ol.steps li b{color:var(--col)}
 <li>Quels livrables sont attendus de la phase UX?</li>
 <li>Tests utilisateurs ou validations de prototypes prévus?</li>
 </ul>
+<h3>Mon approche en 4 temps</h3>
+<div class="flow">
+<div class="s"><b>1. Comprendre</b><span>Besoins, utilisateurs, contexte</span></div><i>↓</i>
+<div class="s"><b>2. Clarifier</b><span>Hypothèses, questions, contraintes</span></div><i>↓</i>
+<div class="s"><b>3. Explorer</b><span>Parcours, architecture, wireframes</span></div><i>↓</i>
+<div class="s"><b>4. Valider</b><span>Prototypes, feedback, ajustements</span></div>
+</div>
 </section>
 
 <section class="card dev">
@@ -153,3 +165,4 @@ addEventListener('resize',fit);fit();
 </script>
 </body>
 </html>
+
